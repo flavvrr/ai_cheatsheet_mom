@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Friendly Guide to AI — For Real Life</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --warm-white: #FDFAF6;
+    --cream: #F5F0E8;
+    --warm-tan: #E8DDD0;
+    --text: #2C2416;
+    --text-soft: #6B5E4E;
+    --accent-sage: #5C7A5C;
+    --accent-sage-light: #EAF2EA;
+    --accent-terracotta: #B5583C;
+    --accent-terra-light: #FAF0EC;
+    --accent-blue: #3D6B8C;
+    --accent-blue-light: #EBF3F8;
+    --accent-gold: #8C6E2E;
+    --accent-gold-light: #FBF5E6;
+    --danger: #8C2E2E;
+    --danger-light: #FAF0F0;
+    --rule: #D8CFBF;
+    --shadow: 0 2px 16px rgba(44,36,22,0.08);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--text);
+    font-family: 'Source Sans 3', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--text);
+    color: var(--warm-white);
+    padding: 56px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(92,122,92,0.15);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 20%;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(181,88,60,0.12);
+  }
+  .cover-label {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-sage);
+    margin-bottom: 16px;
+  }
+  .cover h1 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    max-width: 640px;
+  }
+  .cover-sub {
+    font-size: 17px;
+    color: #C8BFB0;
+    max-width: 560px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+  .cover-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: #D8D0C4;
+  }
+
+  /* ── WRAPPER ── */
+  .wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 32px 60px;
+  }
+
+  /* ── SECTION LABELS ── */
+  .section-label {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--cream);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .card-sage { background: var(--accent-sage-light); border-left: 4px solid var(--accent-sage); }
+  .card-terra { background: var(--accent-terra-light); border-left: 4px solid var(--accent-terracotta); }
+  .card-blue { background: var(--accent-blue-light); border-left: 4px solid var(--accent-blue); }
+  .card-gold { background: var(--accent-gold-light); border-left: 4px solid var(--accent-gold); }
+  .card-danger { background: var(--danger-light); border-left: 4px solid var(--danger); }
+  .card-dark { background: var(--text); color: var(--warm-white); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 20px; }
+
+  .card h2 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+  .card h3 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .card p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .card-dark p { color: #C8BFB0; }
+  .card-dark h2 { color: var(--warm-white); }
+
+  .card-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  /* ── TWO COLUMNS ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 620px) {
+    .two-col { grid-template-columns: 1fr; }
+    .cover { padding: 36px 24px 36px; }
+    .cover h1 { font-size: 28px; }
+    .wrapper { padding: 24px 16px 48px; }
+  }
+
+  /* ── SCAM TABLE ── */
+  .scam-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 16px 0;
+    align-items: start;
+  }
+  .scam-row:last-child { border-bottom: none; }
+  .scam-type {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--danger);
+    padding-right: 16px;
+  }
+  .scam-detail { font-size: 15px; line-height: 1.65; }
+
+  /* ── TASK LIST ── */
+  .task-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .task-item:last-child { border-bottom: none; }
+  .task-emoji {
+    font-size: 24px;
+    flex-shrink: 0;
+    width: 36px;
+    text-align: center;
+    margin-top: 2px;
+  }
+  .task-content {}
+  .task-title {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  .task-desc {
+    font-size: 15px;
+    color: var(--text-soft);
+    line-height: 1.65;
+  }
+  .task-prompt {
+    margin-top: 8px;
+    background: var(--warm-white);
+    border-left: 3px solid var(--accent-sage);
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── PROMPTS ── */
+  .prompt-box {
+    background: var(--warm-white);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .prompt-text {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.65;
+    margin-bottom: 8px;
+  }
+  .prompt-when {
+    font-size: 13px;
+    color: var(--text-soft);
+  }
+
+  /* ── SAFETY CHECKLIST ── */
+  .check-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(139,46,46,0.1);
+  }
+  .check-row:last-child { border-bottom: none; }
+  .check-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+  .check-text { font-size: 15px; line-height: 1.65; }
+  .check-text strong { color: var(--danger); }
+
+  /* ── GOLDEN RULES ── */
+  .rule-item {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .rule-item:last-child { border-bottom: none; }
+  .rule-num {
+    font-family: 'Lora', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--accent-sage);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 40px;
+  }
+  .rule-content {}
+  .rule-title {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--warm-white);
+    margin-bottom: 4px;
+  }
+  .rule-desc {
+    font-size: 15px;
+    color: #A09080;
+    line-height: 1.65;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--cream);
+    border-top: 1px solid var(--rule);
+    padding: 24px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-soft);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { font-size: 14px; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card { break-inside: avoid; }
+    .card-dark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ── TAG ── */
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 10px;
+  }
+  .tag-sage { background: var(--accent-sage); color: #fff; }
+  .tag-terra { background: var(--accent-terracotta); color: #fff; }
+  .tag-blue { background: var(--accent-blue); color: #fff; }
+  .tag-danger { background: var(--danger); color: #fff; }
+  .tag-gold { background: var(--accent-gold); color: #fff; }
+
+  .big-quote {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--text-soft);
+    border-left: 3px solid var(--accent-sage);
+    padding: 12px 20px;
+    margin: 16px 0;
+  }
+
+  a { color: var(--accent-blue); }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-label">Your Personal Guide · February 2026</div>
+  <h1>AI for Real Life — Simple, Safe & Actually Useful</h1>
+  <p class="cover-sub">A plain-English guide to what AI can do for you, how to stay safe online, and how to ask for help in a way that actually works.</p>
+  <div class="cover-pills">
+    <span class="pill">No jargon</span>
+    <span class="pill">No tech experience needed</span>
+    <span class="pill">Print-friendly</span>
+  </div>
+</div>
+
+<div class="wrapper">
+
+  <!-- WHAT IS AI -->
+  <div class="section-label">Start Here</div>
+
+  <div class="card card-sage">
+    <div class="card-eyebrow" style="color:var(--accent-sage);">What is AI, really?</div>
+    <h2>Think of it as a very patient helper who knows a lot</h2>
+    <p>AI — short for Artificial Intelligence — is software that can understand what you type or say and give you a thoughtful, helpful response. The most common ones right now are <strong>ChatGPT</strong> (from a company called OpenAI) and <strong>Claude</strong> (from a company called Anthropic).</p>
+    <p>You type a question or request — just like texting a friend — and it writes back. It never gets tired, never judges you for asking "basic" questions, and will explain anything as many times as you need.</p>
+    <div class="big-quote">"It's like having a knowledgeable friend available any time of day — one who's always patient, never rushed, and genuinely trying to help."</div>
+    <p style="font-size:15px; color:var(--text-soft);">You can use it on your phone, tablet, or computer. It's free to start. You don't need to download anything to try it — just go to <strong>claude.ai</strong> or <strong>chat.openai.com</strong> in your browser.</p>
+  </div>
+
+  <!-- MAGIC PROMPTS -->
+  <div class="section-label" style="margin-top:36px;">The Most Useful Thing to Know</div>
+
+  <div class="card">
+    <div class="tag tag-sage">Say This First</div>
+    <h2>You Never Have to Pretend to Know More Than You Do</h2>
+    <p>AI works best when you're honest about where you're starting. You can say exactly how you want to be talked to — and it will adjust. Here are three phrases that work like magic:</p>
+
+    <div class="prompt-box">
+      <div class="prompt-text">"I'm not very technical, but I'm smart. Please explain things in plain, everyday language and teach me as we go."</div>
+      <div class="prompt-when">→ Say this at the start of any conversation. It changes how AI talks to you for the whole session.</div>
+    </div>
+
+    <div class="prompt-box">
+      <div class="prompt-text">"Can you explain that like I'm a very smart person who just doesn't know this topic yet?"</div>
+      <div class="prompt-when">→ Use this when an explanation isn't making sense. AI will simplify without talking down to you.</div>
+    </div>
+
+    <div class="prompt-box">
+      <div class="prompt-text">"I can understand this — I just need you to help me."</div>
+      <div class="prompt-when">→ Use this when you feel like AI is overcomplicating things or being condescending. It resets the tone.</div>
+    </div>
+  </div>
+
+  <!-- EVERYDAY TASKS -->
+  <div class="section-label" style="margin-top:36px;">What AI Can Do for You Day-to-Day</div>
+
+  <div class="card">
+    <div class="tag tag-blue">Everyday Uses</div>
+    <h2>Real Things You Can Ask AI Right Now</h2>
+    <p style="font-size:15px; color:var(--text-soft); margin-bottom:20px;">Just type these — or something like them — into Claude or ChatGPT.</p>
+
+    <div class="task-item">
+      <div class="task-emoji">✉️</div>
+      <div class="task-content">
+        <div class="task-title">Write or fix an email</div>
+        <div class="task-desc">Not sure how to word something? Describe the situation and let AI draft it for you.</div>
+        <div class="task-prompt">"Help me write a polite email to my doctor's office asking to reschedule my appointment for next week."</div>
+      </div>
+    </div>
+
+    <div class="task-item">
+      <div class="task-emoji">💊</div>
+      <div class="task-content">
+        <div class="task-title">Understand a medication or diagnosis</div>
+        <div class="task-desc">Got a confusing medical letter or a new prescription? AI can explain it in plain English. Always confirm with your doctor for medical decisions.</div>
+        <div class="task-prompt">"My doctor mentioned hydroxychloroquine. Can you explain what it's used for and what the common side effects are, in plain language?"</div>
+      </div>
+    </div>
+
+    <div class="task-item">
+      <div class="task-emoji">📋</div>
+      <div class="task-content">
+        <div class="task-title">Prepare questions for a doctor's visit</div>
+        <div class="task-desc">Tell AI what you want to discuss and it will help you organize your thoughts so you don't forget anything in the appointment.</div>
+        <div class="task-prompt">"I have a rheumatology appointment next week. I've been having more fatigue than usual and some joint pain. Help me write a list of questions to ask my doctor."</div>
+      </div>
+    </div>
+
+    <div class="task-item">
+      <div class="task-emoji">🔍</div>
+      <div class="task-content">
+        <div class="task-title">Research anything without getting lost</div>
+        <div class="task-desc">Instead of wading through confusing websites, just ask AI directly. It gives you a clear, conversational answer.</div>
+        <div class="task-prompt">"What should I know about traveling by plane when you have an autoimmune condition? What do most doctors recommend?"</div>
+      </div>
+    </div>
+
+    <div class="task-item">
+      <div class="task-emoji">🧾</div>
+      <div class="task-content">
+        <div class="task-title">Decode confusing documents</div>
+        <div class="task-desc">Insurance letters, legal notices, Medicare paperwork — paste the confusing part and ask AI to translate it.</div>
+        <div class="task-prompt">"Here's a paragraph from my insurance explanation of benefits. Can you tell me in plain English what it means and whether I owe anything?"</div>
+      </div>
+    </div>
+
+    <div class="task-item">
+      <div class="task-emoji">🎁</div>
+      <div class="task-content">
+        <div class="task-title">Find gift ideas, recipes, or recommendations</div>
+        <div class="task-desc">AI is great for personal recommendations — just tell it about the person or situation.</div>
+        <div class="task-prompt">"My grandson just turned 9 and loves dinosaurs and building things. What are some good birthday gift ideas under $40?"</div>
+      </div>
+    </div>
+
+    <div class="task-item">
+      <div class="task-emoji">📱</div>
+      <div class="task-content">
+        <div class="task-title">Get help with your phone or computer</div>
+        <div class="task-desc">Stuck on something with your iPhone, iPad, or laptop? Describe what's happening and AI will walk you through it step by step.</div>
+        <div class="task-prompt">"I'm on an iPhone and I can't figure out how to make the text bigger so it's easier to read. Can you walk me through it?"</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SAFETY: SCAMS -->
+  <div class="section-label" style="margin-top:36px;">Staying Safe Online</div>
+
+  <div class="card card-danger">
+    <div class="tag tag-danger">Know This Cold</div>
+    <h2>The Scams That Target People Most</h2>
+    <p style="margin-bottom:20px; font-size:15px;">Scammers have gotten very sophisticated. These are the ones you're most likely to encounter — knowing what they look like is your best protection.</p>
+
+    <div class="scam-row">
+      <div class="scam-type">The "Grandchild in Trouble" Call</div>
+      <div class="scam-detail">Someone calls claiming to be your grandchild (or a lawyer, police officer) saying they're in trouble and need money wired immediately. <strong>Always hang up and call your grandchild directly</strong> on the number you already have. No real emergency requires wiring money.</div>
+    </div>
+
+    <div class="scam-row">
+      <div class="scam-type">Fake Medicare / Social Security</div>
+      <div class="scam-detail">A call or email saying your Medicare or Social Security is "suspended" or there's "suspicious activity." <strong>These agencies never call you first and never threaten immediate action.</strong> Hang up and call the agency directly at the number on their official website.</div>
+    </div>
+
+    <div class="scam-row">
+      <div class="scam-type">Tech Support Popup</div>
+      <div class="scam-detail">A scary popup or phone call saying your computer has a virus. They ask to "log in remotely" to fix it. <strong>Close the window. Do not call the number. Do not let anyone access your computer this way.</strong> Real tech companies don't contact you unsolicited.</div>
+    </div>
+
+    <div class="scam-row">
+      <div class="scam-type">Prize / Lottery Winning</div>
+      <div class="scam-detail">You've "won" something but need to pay a fee or taxes to claim it. <strong>You can't win a contest you didn't enter.</strong> Any prize that requires payment first is a scam, every time.</div>
+    </div>
+
+    <div class="scam-row">
+      <div class="scam-type">Fake Package Delivery</div>
+      <div class="scam-detail">A text or email saying your package couldn't be delivered — click a link to reschedule. The link installs malware or steals your information. <strong>Go directly to UPS.com, FedEx.com, or USPS.com</strong> and enter the tracking number yourself.</div>
+    </div>
+
+    <div class="scam-row">
+      <div class="scam-type">Romance / Friendship Scam</div>
+      <div class="scam-detail">Someone you've met online (social media, games, apps) is very attentive and warm — and eventually asks for financial help. <strong>Anyone who asks for money after meeting online is almost certainly a scammer,</strong> no matter how genuine they seem.</div>
+    </div>
+  </div>
+
+  <!-- GOLDEN RULES OF SAFETY -->
+  <div class="card card-dark">
+    <div class="tag tag-sage" style="margin-bottom:16px;">Your Safety Rules</div>
+    <h2 style="color:var(--warm-white); margin-bottom:20px;">The 5 Rules That Protect You From Almost Everything</h2>
+
+    <div class="rule-item">
+      <div class="rule-num">1</div>
+      <div class="rule-content">
+        <div class="rule-title">Slow down when someone is creating urgency</div>
+        <div class="rule-desc">Scammers rely on panic. If anyone — by phone, email, or text — is pushing you to act right now, that's the signal to stop and take 10 minutes before doing anything. Real emergencies allow time to verify.</div>
+      </div>
+    </div>
+
+    <div class="rule-item">
+      <div class="rule-num">2</div>
+      <div class="rule-content">
+        <div class="rule-title">Never give out personal information you didn't initiate</div>
+        <div class="rule-desc">Your Social Security number, Medicare number, bank account, passwords — if someone is asking for these and you didn't call them first, the answer is always no. Hang up. Close the email.</div>
+      </div>
+    </div>
+
+    <div class="rule-item">
+      <div class="rule-num">3</div>
+      <div class="rule-content">
+        <div class="rule-title">When in doubt, go directly to the source</div>
+        <div class="rule-desc">Got a suspicious email from your bank? Don't click the link — go to your bank's website by typing the address yourself. Got a call from Medicare? Hang up and call Medicare directly at 1-800-MEDICARE.</div>
+      </div>
+    </div>
+
+    <div class="rule-item">
+      <div class="rule-num">4</div>
+      <div class="rule-content">
+        <div class="rule-title">Gift cards are never how legitimate organizations get paid</div>
+        <div class="rule-desc">If anyone tells you to pay for anything using Google Play, iTunes, or other gift cards — that is a scam. No exceptions. Not the IRS, not a grandchild, not a prize claim, not a utility company.</div>
+      </div>
+    </div>
+
+    <div class="rule-item">
+      <div class="rule-num">5</div>
+      <div class="rule-content">
+        <div class="rule-title">You can always ask AI to check something for you</div>
+        <div class="rule-desc">Got a suspicious email or message? Copy the text and paste it into Claude or ChatGPT and ask: "Does this look like a scam?" AI is very good at spotting phishing emails and red flags.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVACY -->
+  <div class="two-col">
+
+    <div class="card card-blue">
+      <div class="tag tag-blue">Privacy</div>
+      <h2>What AI Does (and Doesn't) Do With Your Information</h2>
+      <div class="check-row">
+        <div class="check-icon">✅</div>
+        <div class="check-text">AI assistants like Claude and ChatGPT <strong>do not share your conversations</strong> with other people or companies for advertising</div>
+      </div>
+      <div class="check-row">
+        <div class="check-icon">✅</div>
+        <div class="check-text">You can use AI without creating an account to start — just go to the website</div>
+      </div>
+      <div class="check-row">
+        <div class="check-icon">⚠️</div>
+        <div class="check-text">Don't paste your Social Security number, full Medicare number, or bank passwords into any AI chat — treat it like a conversation, not a secure vault</div>
+      </div>
+      <div class="check-row">
+        <div class="check-icon">⚠️</div>
+        <div class="check-text">Conversations may be used to improve the AI — you can turn this off in account settings if you create an account</div>
+      </div>
+    </div>
+
+    <div class="card card-gold">
+      <div class="tag tag-gold">Important Reminders</div>
+      <h2>AI Is Helpful — But It Makes Mistakes</h2>
+      <div class="check-row" style="border-color:rgba(140,110,46,0.15);">
+        <div class="check-icon">⚠️</div>
+        <div class="check-text"><strong>Always verify medical information</strong> with your actual doctor. AI gives good general information but doesn't know your full health history.</div>
+      </div>
+      <div class="check-row" style="border-color:rgba(140,110,46,0.15);">
+        <div class="check-icon">⚠️</div>
+        <div class="check-text">AI can sometimes "make up" facts that sound very convincing. If something important hinges on a specific fact, double-check it.</div>
+      </div>
+      <div class="check-row" style="border-color:rgba(140,110,46,0.15);">
+        <div class="check-icon">✅</div>
+        <div class="check-text">For day-to-day help — writing emails, explaining things, answering general questions — AI is excellent and you can trust it well.</div>
+      </div>
+      <div class="check-row" style="border-color:rgba(140,110,46,0.15);">
+        <div class="check-icon">✅</div>
+        <div class="check-text">There are no stupid questions. Ask it to explain something five different ways if you need to. It won't mind.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ONLINE SHOPPING & BANKING -->
+  <div class="card">
+    <div class="tag tag-blue">Shopping & Banking Online</div>
+    <h2>How to Stay Safe When You Buy Something or Check Your Accounts</h2>
+
+    <div class="task-item">
+      <div class="task-emoji">🔒</div>
+      <div class="task-content">
+        <div class="task-title">Look for the padlock</div>
+        <div class="task-desc">Before entering any payment or account information, check that the website address starts with <strong>https://</strong> and there's a padlock icon in the address bar. No padlock = do not enter information.</div>
+      </div>
+    </div>
+
+    <div class="task-item">
+      <div class="task-emoji">🏦</div>
+      <div class="task-content">
+        <div class="task-title">Type your bank's address yourself</div>
+        <div class="task-desc">Never click a link in an email to get to your bank. Always type your bank's web address directly into the browser yourself. Bookmark it once you're there so you always go to the right place.</div>
+      </div>
+    </div>
+
+    <div class="task-item">
+      <div class="task-emoji">📧</div>
+      <div class="task-content">
+        <div class="task-title">Your bank will never ask for your password by email</div>
+        <div class="task-desc">No legitimate bank, government agency, or company will ever ask for your password, PIN, or full Social Security number over email or text. Ever. If you receive this, it is a scam.</div>
+      </div>
+    </div>
+
+    <div class="task-item">
+      <div class="task-emoji">💳</div>
+      <div class="task-content">
+        <div class="task-title">Use a credit card for online purchases (not debit)</div>
+        <div class="task-desc">Credit cards have much stronger fraud protection than debit cards. If something goes wrong, it's much easier to dispute a credit card charge than to get money back from a debit account.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL MEDIA SAFETY -->
+  <div class="card card-terra">
+    <div class="tag tag-terra">Social Media</div>
+    <h2>Facebook, Email & Staying Smart Online</h2>
+
+    <div class="check-row" style="border-color:rgba(181,88,60,0.15);">
+      <div class="check-icon">⚠️</div>
+      <div class="check-text"><strong>Friend requests from strangers:</strong> Don't accept friend requests from people you don't know, even if you have mutual friends. Scammers create fake profiles to gain access.</div>
+    </div>
+    <div class="check-row" style="border-color:rgba(181,88,60,0.15);">
+      <div class="check-icon">⚠️</div>
+      <div class="check-text"><strong>Check your privacy settings:</strong> On Facebook, go to Settings → Privacy and set "Who can see your posts" and "Who can find you" to Friends only — not Public.</div>
+    </div>
+    <div class="check-row" style="border-color:rgba(181,88,60,0.15);">
+      <div class="check-icon">⚠️</div>
+      <div class="check-text"><strong>Don't share your location or travel plans publicly:</strong> Posting "heading to Florida for two weeks!" tells strangers your home is empty.</div>
+    </div>
+    <div class="check-row" style="border-color:rgba(181,88,60,0.15);">
+      <div class="check-icon">✅</div>
+      <div class="check-text"><strong>If something seems off about a message from a friend</strong> — unusual tone, strange link, asking for money — call them directly. Their account may have been hacked.</div>
+    </div>
+    <div class="check-row" style="border-color:rgba(181,88,60,0.15);">
+      <div class="check-icon">✅</div>
+      <div class="check-text"><strong>Use AI to check suspicious messages:</strong> Copy and paste any message that feels off into Claude or ChatGPT and ask "does this look like a scam?" It's very good at spotting red flags.</div>
+    </div>
+  </div>
+
+  <!-- TRUSTED RESOURCE -->
+  <div class="card card-sage">
+    <div class="tag tag-sage">If You're Unsure</div>
+    <h2>Where to Turn When You're Not Sure</h2>
+    <div class="task-item" style="border-color:rgba(92,122,92,0.2);">
+      <div class="task-emoji">🤖</div>
+      <div class="task-content">
+        <div class="task-title">Ask Claude or ChatGPT</div>
+        <div class="task-desc">Seriously — describe the situation and ask "is this a scam?" or "what should I do?" They're remarkably good at helping you think through something that feels suspicious.</div>
+      </div>
+    </div>
+    <div class="task-item" style="border-color:rgba(92,122,92,0.2);">
+      <div class="task-emoji">👨‍👩‍👧</div>
+      <div class="task-content">
+        <div class="task-title">Call a trusted family member or friend first</div>
+        <div class="task-desc">Before responding to anything that makes you uneasy, call someone you trust. A second pair of eyes on something suspicious can save a lot of trouble.</div>
+      </div>
+    </div>
+    <div class="task-item" style="border-color:rgba(92,122,92,0.2);">
+      <div class="task-emoji">📞</div>
+      <div class="task-content">
+        <div class="task-title">AARP Fraud Watch Helpline</div>
+        <div class="task-desc">Free, confidential helpline: <strong>1-877-908-3360</strong>. Available Monday–Friday, 7am–11pm ET. They help you figure out if something is a scam and what to do about it.</div>
+      </div>
+    </div>
+    <div class="task-item" style="border-color:rgba(92,122,92,0.2);">
+      <div class="task-emoji">🌐</div>
+      <div class="task-content">
+        <div class="task-title">FTC Scam Reporting</div>
+        <div class="task-desc">If you've been targeted by a scam, report it at <strong>reportfraud.ftc.gov</strong>. This helps protect others and may help you get support.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>Your Friendly AI & Safety Guide · February 2026 · Print anytime with Ctrl+P or ⌘P</div>
+  <div>Made with care · No jargon · No judgment</div>
+</div>
+
+</body>
+</html>
